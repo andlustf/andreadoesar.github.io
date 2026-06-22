@@ -128,6 +128,42 @@
   footer{background:var(--ink);color:var(--bone);text-align:center;padding:var(--gap) 0}
   footer .fm{letter-spacing:.5em;font-size:clamp(20px,4vw,38px);text-indent:.5em}
   footer .ft{letter-spacing:.34em;font-size:10px;text-transform:uppercase;color:var(--tide);margin-top:18px}
+
+  /* ─────────────  PRINT / PDF EXPORT  ───────────── */
+  @media print{
+    /* force backgrounds, swatches, dark blocks & tiles to render */
+    *{ -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+    @page{ size:A4 portrait; margin:14mm 14mm; }
+    html,body{ background:#fff; }
+    body{ font-size:10pt; }
+
+    nav{ display:none !important; }        /* drop sticky bar */
+    html{ scroll-behavior:auto; }
+
+    /* cover = its own full page */
+    .cover{ min-height:auto; page-break-after:always; padding:90mm 0; }
+    .cover h1{ font-size:34pt; }
+
+    /* each section starts a fresh page, never splits mid-block */
+    section{ page-break-before:always; padding:0 0 8mm; border-top:none; }
+    section:first-of-type{ page-break-before:avoid; }
+    h2{ margin-bottom:16px; }
+
+    /* keep cards, swatches, wireframes, tiles whole across page breaks */
+    .card,.logoblock,.pair,.wire,.pack,.igcard,.board,
+    table.word tr,ol.mood li{ page-break-inside:avoid; break-inside:avoid; }
+
+    /* tighten grids so they fit page width */
+    .grid{ gap:10px; }
+    .g5{ grid-template-columns:repeat(5,1fr); }
+    .logoblock{ min-height:120px; padding:18px; }
+    .wire .stage,.wire .imgfill{ min-height:120px; }
+
+    main.wrap,.wrap{ max-width:100%; padding:0; }
+    a[href^="#"]{ color:inherit; text-decoration:none; }
+
+    footer{ page-break-before:always; padding:60mm 0; }
+  }
 </style>
 </head>
 <body>
