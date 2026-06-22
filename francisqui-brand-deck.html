@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FRANCISQUÍ — Visual Brand Deck</title>
+<style>
+  :root{
+    --bone:#F4F1EA; --seaglass:#DCE3E0; --tide:#9FB4AE;
+    --pine:#2E3B38; --ink:#111414;
+    --sand:#F2D8B8; --terra:#E59C6B; --lagoon:#3B6E78;
+    --gap:clamp(40px,7vw,120px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bone); color:var(--ink);
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.5;
+  }
+  .serif{font-family:Georgia,"Times New Roman",serif}
+  .mono{font-family:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace}
+
+  /* ── shell ── */
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+  section{padding:var(--gap) 0;border-top:1px solid rgba(17,20,20,.12)}
+  section:first-of-type{border-top:none}
+
+  .kicker{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--pine);margin-bottom:18px}
+  h2{font-size:clamp(20px,3vw,30px);font-weight:400;letter-spacing:.04em;margin-bottom:34px}
+  h2 .num{color:var(--tide);margin-right:14px}
+  h3{font-weight:400;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--pine);margin-bottom:10px}
+
+  /* ── cover ── */
+  .cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    border-top:none;background:var(--ink);color:var(--bone);text-align:center;padding:var(--gap) 0}
+  .cover .rule{width:280px;max-width:60%;height:1px;background:var(--tide);margin:26px auto}
+  .cover h1{font-weight:400;letter-spacing:.5em;font-size:clamp(28px,7vw,72px);text-indent:.5em}
+  .cover .tag{letter-spacing:.42em;font-size:clamp(10px,1.4vw,13px);text-transform:uppercase;color:var(--tide)}
+  .cover .meta{margin-top:auto;padding-top:60px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--tide);opacity:.7}
+
+  /* ── nav ── */
+  nav{position:sticky;top:0;z-index:9;background:rgba(244,241,234,.9);backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(17,20,20,.1)}
+  nav .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding-top:14px;padding-bottom:14px}
+  nav .brand{font-weight:400;letter-spacing:.28em;font-size:12px;margin-right:auto}
+  nav a{color:var(--pine);text-decoration:none;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+  nav a:hover{color:var(--ink)}
+
+  /* ── grids ── */
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g5{grid-template-columns:repeat(5,1fr)}
+  @media(max-width:760px){.g2,.g3,.g5{grid-template-columns:1fr}}
+
+  .card{background:#fff;border:1px solid rgba(17,20,20,.1);padding:26px;border-radius:2px}
+  .card .lbl{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--tide);margin-bottom:18px}
+  .ascii{white-space:pre;font-family:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+    font-size:12px;line-height:1.45;color:var(--pine);overflow-x:auto}
+  .note{font-size:12px;color:var(--pine);margin-top:16px;line-height:1.55}
+
+  /* ── logo display blocks ── */
+  .logoblock{background:#fff;border:1px solid rgba(17,20,20,.1);min-height:200px;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;padding:34px;border-radius:2px}
+  .logoblock.dark{background:var(--ink);color:var(--bone)}
+  .logoblock.tinted{background:var(--seaglass)}
+
+  /* ── wordmark rows ── */
+  table.word{width:100%;border-collapse:collapse}
+  table.word td{padding:20px 8px;border-bottom:1px solid rgba(17,20,20,.08);vertical-align:middle}
+  table.word td.idx{width:38px;color:var(--tide);font-size:12px}
+  table.word td.mark{font-size:clamp(18px,3vw,26px);font-weight:400}
+  table.word td.desc{width:30%;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--pine);text-align:right}
+
+  /* ── color boards ── */
+  .board .name{font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px;color:var(--pine)}
+  .swatches{border:1px solid rgba(17,20,20,.1);border-radius:2px;overflow:hidden}
+  .sw{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;font-size:11px}
+  .sw .nm{letter-spacing:.06em}
+  .sw .hex{font-family:"SFMono-Regular",ui-monospace,Menlo,monospace;opacity:.85}
+
+  /* ── type pairings ── */
+  .pair{background:#fff;border:1px solid rgba(17,20,20,.1);padding:30px;border-radius:2px}
+  .pair .pname{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--tide);margin-bottom:18px}
+  .pair .display{font-size:clamp(30px,5vw,52px);line-height:1.05;margin-bottom:6px}
+  .pair .hr{width:60px;height:1px;background:var(--tide);margin:14px 0}
+  .pair .sub{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--pine)}
+  .pair .specs{margin-top:20px;font-size:11px;color:var(--pine);line-height:1.7}
+  .pair .specs b{font-weight:400;color:var(--ink);letter-spacing:.04em}
+
+  /* ── wireframe ── */
+  .wire{background:#fff;border:1px solid rgba(17,20,20,.14);border-radius:2px;padding:0;overflow:hidden}
+  .wire .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;
+    border-bottom:1px solid rgba(17,20,20,.1);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--tide)}
+  .wire .stage{min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:30px;gap:8px;background:repeating-linear-gradient(135deg,#fafaf8,#fafaf8 10px,#f4f1ea 10px,#f4f1ea 20px)}
+  .wire .stage.split{flex-direction:row;align-items:stretch;padding:0;gap:0}
+  .wire .half{flex:1;display:flex;flex-direction:column;justify-content:center;padding:30px}
+  .wire .half.img{background:var(--seaglass);align-items:center;justify-content:center;color:var(--tide);
+    font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+  .wire .bm{font-size:clamp(16px,2.4vw,22px);letter-spacing:.34em;text-indent:.34em}
+  .wire .bt{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--pine)}
+  .wire .btn{display:inline-block;border:1px solid var(--ink);padding:6px 16px;font-size:9px;
+    letter-spacing:.2em;text-transform:uppercase;margin-top:6px}
+  .wire .imgfill{background:var(--tide);color:var(--bone);flex:1;display:flex;align-items:center;justify-content:center;
+    font-size:9px;letter-spacing:.2em;text-transform:uppercase;min-height:120px}
+
+  /* ── ig grid ── */
+  .ig{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:100%;max-width:150px;margin-bottom:16px}
+  .ig span{aspect-ratio:1;display:block}
+  .igcard{background:#fff;border:1px solid rgba(17,20,20,.1);padding:20px;border-radius:2px}
+  .igcard .it{font-size:12px;letter-spacing:.04em;color:var(--ink);margin-bottom:4px}
+  .igcard .id{font-size:11px;color:var(--pine);line-height:1.5}
+
+  /* ── packaging ── */
+  .pack{background:#fff;border:1px solid rgba(17,20,20,.1);border-radius:2px;overflow:hidden}
+  .pack .vis{aspect-ratio:4/3;position:relative;display:flex;align-items:center;justify-content:center}
+  .pack .body{padding:20px 22px}
+  .pack .pt{font-size:12px;letter-spacing:.04em;margin-bottom:6px}
+  .pack .pd{font-size:11px;color:var(--pine);line-height:1.55}
+
+  /* ── moodboard ── */
+  ol.mood{list-style:none;counter-reset:m}
+  ol.mood li{counter-increment:m;display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(17,20,20,.08);font-size:13px}
+  ol.mood li::before{content:counter(m,decimal-leading-zero);color:var(--tide);font-family:monospace;font-size:12px;flex:0 0 auto}
+
+  footer{background:var(--ink);color:var(--bone);text-align:center;padding:var(--gap) 0}
+  footer .fm{letter-spacing:.5em;font-size:clamp(20px,4vw,38px);text-indent:.5em}
+  footer .ft{letter-spacing:.34em;font-size:10px;text-transform:uppercase;color:var(--tide);margin-top:18px}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<header class="cover">
+  <div class="wrap">
+    <p class="tag">Visual Brand Deck</p>
+    <div class="rule"></div>
+    <h1 class="serif">FRANCISQUÍ</h1>
+    <div class="rule"></div>
+    <p class="tag">Swim · Resort · Home</p>
+    <p class="meta">Logo · Wordmark · Color · Type · Packaging · Web · Social · Mood</p>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="wrap">
+    <span class="brand serif">FRANCISQUÍ</span>
+    <a href="#logo">Logo</a>
+    <a href="#word">Wordmark</a>
+    <a href="#color">Color</a>
+    <a href="#type">Type</a>
+    <a href="#pack">Packaging</a>
+    <a href="#web">Web</a>
+    <a href="#social">Social</a>
+    <a href="#mood">Mood</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 1 LOGO -->
+  <section id="logo">
+    <p class="kicker">01 — Identity</p>
+    <h2><span class="num">5</span>Logo Concepts</h2>
+    <div class="grid g2">
+      <div class="logoblock">
+        <div class="ascii">─────────────────────
+   F R A N C I S Q U Í
+─────────────────────</div>
+      </div>
+      <div class="card"><div class="lbl">01 · The Horizon Mark</div>
+        <p class="note">Wordmark suspended between two thin rules — the sea horizon. Letters sit <em>on</em> the water.</p></div>
+
+      <div class="logoblock dark">
+        <div class="ascii">    ╭───╮
+    │ Í │
+    ╰─┬─╯
+FRANCISQU•</div>
+      </div>
+      <div class="card"><div class="lbl">02 · The Accent Drop</div>
+        <p class="note">The acute accent on the Í lifts off to become the standalone icon — a drop, an island dot.</p></div>
+
+      <div class="logoblock tinted">
+        <div class="ascii">F R A N
+C I S Q
+U Í  ◦</div>
+      </div>
+      <div class="card"><div class="lbl">03 · The Stacked Island</div>
+        <p class="note">3-line square lockup reads as a tile / small landmass. The ◦ fills the grid like a sun.</p></div>
+
+      <div class="logoblock">
+        <div class="ascii">┌─────────┐
+│   F     │
+│    ◜◝    │
+│     Í   │
+└─────────┘</div>
+      </div>
+      <div class="card"><div class="lbl">04 · The Monogram</div>
+        <p class="note">F + Í fused into one curved mark (wave + dot). Works at 8mm on a swim tag.</p></div>
+
+      <div class="logoblock dark">
+        <div class="ascii">╷                       ╷
+│  F R A N C I S Q U Í  │
+╵                       ╵</div>
+      </div>
+      <div class="card"><div class="lbl">05 · The Open Frame</div>
+        <p class="note">Vertical ticks frame the name like a cabana opening. Architectural, calm.</p></div>
+    </div>
+  </section>
+
+  <!-- 2 WORDMARK -->
+  <section id="word">
+    <p class="kicker">02 — Identity</p>
+    <h2><span class="num">5</span>Wordmark Directions</h2>
+    <table class="word">
+      <tr><td class="idx mono">01</td><td class="mark serif" style="letter-spacing:0">FRANCISQUÍ</td><td class="desc">Tight Caps · 0 track</td></tr>
+      <tr><td class="idx mono">02</td><td class="mark serif" style="letter-spacing:.4em">F R A N C I S Q U Í</td><td class="desc">Airy · +400 track</td></tr>
+      <tr><td class="idx mono">03</td><td class="mark serif" style="text-transform:lowercase">francisquí</td><td class="desc">Lowercase Soft</td></tr>
+      <tr><td class="idx mono">04</td><td class="mark serif">FRANCIS · QUÍ</td><td class="desc">Split Accent</td></tr>
+      <tr><td class="idx mono">05</td><td class="mark serif" style="font-style:italic">Francisquí</td><td class="desc">Drop-Cap Signature</td></tr>
+    </table>
+  </section>
+
+  <!-- 3 COLOR -->
+  <section id="color">
+    <p class="kicker">03 — System</p>
+    <h2><span class="num">5</span>Color Palette Boards</h2>
+    <div class="grid g5">
+      <div class="board"><div class="name">A · Salt</div><div class="swatches">
+        <div class="sw" style="background:#F4F1EA"><span class="nm">Bone</span><span class="hex">#F4F1EA</span></div>
+        <div class="sw" style="background:#DCE3E0"><span class="nm">Sea Glass</span><span class="hex">#DCE3E0</span></div>
+        <div class="sw" style="background:#9FB4AE"><span class="nm">Pale Tide</span><span class="hex">#9FB4AE</span></div>
+        <div class="sw" style="background:#2E3B38;color:#F4F1EA"><span class="nm">Deep Pine</span><span class="hex">#2E3B38</span></div>
+        <div class="sw" style="background:#111414;color:#F4F1EA"><span class="nm">Ink</span><span class="hex">#111414</span></div>
+      </div></div>
+      <div class="board"><div class="name">B · Noon</div><div class="swatches">
+        <div class="sw" style="background:#FBF7F0"><span class="nm">Linen</span><span class="hex">#FBF7F0</span></div>
+        <div class="sw" style="background:#F2D8B8"><span class="nm">Sand</span><span class="hex">#F2D8B8</span></div>
+        <div class="sw" style="background:#E59C6B"><span class="nm">Terracotta</span><span class="hex">#E59C6B</span></div>
+        <div class="sw" style="background:#3B6E78;color:#FBF7F0"><span class="nm">Lagoon</span><span class="hex">#3B6E78</span></div>
+        <div class="sw" style="background:#15302F;color:#FBF7F0"><span class="nm">Night Sea</span><span class="hex">#15302F</span></div>
+      </div></div>
+      <div class="board"><div class="name">C · Tide</div><div class="swatches">
+        <div class="sw" style="background:#EAF1F2"><span class="nm">Mist</span><span class="hex">#EAF1F2</span></div>
+        <div class="sw" style="background:#7FB0B3"><span class="nm">Shallow</span><span class="hex">#7FB0B3</span></div>
+        <div class="sw" style="background:#2C7A87;color:#EAF1F2"><span class="nm">Caribbean</span><span class="hex">#2C7A87</span></div>
+        <div class="sw" style="background:#0E4A57;color:#EAF1F2"><span class="nm">Depth</span><span class="hex">#0E4A57</span></div>
+        <div class="sw" style="background:#06262C;color:#EAF1F2"><span class="nm">Trench</span><span class="hex">#06262C</span></div>
+      </div></div>
+      <div class="board"><div class="name">D · Shell</div><div class="swatches">
+        <div class="sw" style="background:#FFFFFF"><span class="nm">Pure</span><span class="hex">#FFFFFF</span></div>
+        <div class="sw" style="background:#F0E6DC"><span class="nm">Oyster</span><span class="hex">#F0E6DC</span></div>
+        <div class="sw" style="background:#D7B7A3"><span class="nm">Clay</span><span class="hex">#D7B7A3</span></div>
+        <div class="sw" style="background:#6E4C3B;color:#F0E6DC"><span class="nm">Driftwood</span><span class="hex">#6E4C3B</span></div>
+        <div class="sw" style="background:#221A14;color:#F0E6DC"><span class="nm">Cacao</span><span class="hex">#221A14</span></div>
+      </div></div>
+      <div class="board"><div class="name">E · Dusk</div><div class="swatches">
+        <div class="sw" style="background:#F6EFE9"><span class="nm">Cream</span><span class="hex">#F6EFE9</span></div>
+        <div class="sw" style="background:#E8B7A6"><span class="nm">Coral Wash</span><span class="hex">#E8B7A6</span></div>
+        <div class="sw" style="background:#C26B5B;color:#F6EFE9"><span class="nm">Rust</span><span class="hex">#C26B5B</span></div>
+        <div class="sw" style="background:#5B4E6B;color:#F6EFE9"><span class="nm">Plum Shade</span><span class="hex">#5B4E6B</span></div>
+        <div class="sw" style="background:#1C1722;color:#F6EFE9"><span class="nm">Eclipse</span><span class="hex">#1C1722</span></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 4 TYPE -->
+  <section id="type">
+    <p class="kicker">04 — System</p>
+    <h2><span class="num">5</span>Typography Pairings</h2>
+    <div class="grid g2">
+      <div class="pair">
+        <div class="pname">01 · Editorial Serif × Grotesk</div>
+        <div class="display serif">Francisquí</div>
+        <div class="hr"></div>
+        <div class="sub">A Life In The Here</div>
+        <div class="specs"><b>Head</b> Canela / Tiempos Headline · 64pt<br><b>Body</b> Söhne / Neue Haas · 11pt +200</div>
+      </div>
+      <div class="pair">
+        <div class="pname">02 · High Fashion</div>
+        <div class="display serif" style="letter-spacing:.06em">FRANCISQUÍ</div>
+        <div class="hr"></div>
+        <div class="sub" style="letter-spacing:.4em">Swim · Resort · Home</div>
+        <div class="specs"><b>Head</b> Didot · thin, high contrast<br><b>Body</b> Futura PT · geometric caps</div>
+      </div>
+      <div class="pair">
+        <div class="pname">03 · Warm Humanist</div>
+        <div class="display serif" style="font-style:italic">Francisquí</div>
+        <div class="hr"></div>
+        <div class="sub">The Sea, Kept Close</div>
+        <div class="specs"><b>Head</b> GT Sectra · 60pt<br><b>Body</b> Apercu · 12pt</div>
+      </div>
+      <div class="pair">
+        <div class="pname">04 · Quiet Luxury</div>
+        <div class="display serif" style="text-transform:lowercase">francisquí</div>
+        <div class="hr"></div>
+        <div class="sub">Resortwear & Objects</div>
+        <div class="specs"><b>Head</b> Reckless · light<br><b>Body</b> ABC Diatype · mono-ish</div>
+      </div>
+      <div class="pair" style="grid-column:1/-1">
+        <div class="pname">05 · Modern Resort</div>
+        <div class="display serif">FRANCISQUÍ</div>
+        <div class="hr"></div>
+        <div class="sub">Est. Islands · SS / 2026</div>
+        <div class="specs"><b>Head</b> PP Editorial New · 58pt<br><b>Body</b> Suisse Int'l · 11pt +160</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 PACKAGING -->
+  <section id="pack">
+    <p class="kicker">05 — Application</p>
+    <h2><span class="num">5</span>Packaging Mockups</h2>
+    <div class="grid g3">
+      <div class="pack">
+        <div class="vis" style="background:#F4F1EA;border-bottom:1px solid rgba(17,20,20,.08)">
+          <div style="position:absolute;top:24%;width:100%;text-align:center;font-size:13px;letter-spacing:.28em;color:#2E3B38" class="serif">FRANCISQUÍ</div>
+          <div style="position:absolute;bottom:14px;left:16px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#2E3B38">swim</div>
+          <div style="position:absolute;bottom:14px;right:16px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#2E3B38">here</div>
+        </div>
+        <div class="body"><div class="pt">P-01 · Swim Box</div><div class="pd">Rigid 24×18cm. Centered mark top-third, opposing corner words. Pine foil on Bone.</div></div>
+      </div>
+      <div class="pack">
+        <div class="vis" style="background:#FBF7F0;border-bottom:1px solid rgba(17,20,20,.08)">
+          <div style="font-family:serif;color:#F2D8B8;font-size:18px;line-height:2.1;letter-spacing:1.4em;text-align:center;width:100%">Í Í Í<br>Í Í Í<br>Í Í Í</div>
+        </div>
+        <div class="body"><div class="pt">P-02 · Tissue Wrap</div><div class="pd">Accent-drop icon as 40% scattered repeat. Sand on Linen, tonal.</div></div>
+      </div>
+      <div class="pack">
+        <div class="vis" style="background:#fff;border-bottom:1px solid rgba(17,20,20,.08)">
+          <div style="border:1px solid #9FB4AE;width:60%;height:74%;display:flex;flex-direction:column;justify-content:space-between;padding:10px">
+            <div style="font-size:11px;letter-spacing:.1em;color:#2E3B38">F·Í</div>
+            <div style="font-size:8px;letter-spacing:.18em;color:#9FB4AE;text-transform:uppercase">style · size</div>
+            <div class="serif" style="font-size:11px;letter-spacing:.08em">francisquí</div>
+          </div>
+        </div>
+        <div class="body"><div class="pt">P-03 · Garment Tag</div><div class="pd">8×4cm. Monogram top-left, baseline lowercase mark. Letterpress.</div></div>
+      </div>
+      <div class="pack">
+        <div class="vis" style="background:#F0E6DC;border-bottom:1px solid rgba(17,20,20,.08)">
+          <div style="border-top:2px dotted #6E4C3B;width:62%;padding-top:30px;text-align:center;color:#221A14;font-size:13px;letter-spacing:.12em">F·Í</div>
+        </div>
+        <div class="body"><div class="pt">P-04 · Dust Bag</div><div class="pd">Cotton drawstring. Single centered monogram, 1-color Ink on Oyster.</div></div>
+      </div>
+      <div class="pack">
+        <div class="vis" style="background:#DCE3E0;border-bottom:1px solid rgba(17,20,20,.08)">
+          <div style="position:absolute;top:14px;left:16px;font-size:10px;letter-spacing:.22em;color:#2E3B38" class="serif">FRANCISQUÍ</div>
+          <div style="position:absolute;bottom:30px;right:16px;text-align:right">
+            <div style="width:60px;height:1px;background:#2E3B38;margin-left:auto"></div>
+            <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#2E3B38;margin-top:6px">the here</div>
+          </div>
+        </div>
+        <div class="body"><div class="pt">P-05 · Shipping Mailer</div><div class="pd">Compostable kraft Sea Glass. Top-left mark, lower-right horizon rule.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 WEB -->
+  <section id="web">
+    <p class="kicker">06 — Digital</p>
+    <h2><span class="num">5</span>Homepage Hero Wireframes</h2>
+    <div class="grid g2">
+      <div class="wire">
+        <div class="bar"><span>☰</span><span>Bag (0)</span></div>
+        <div class="stage">
+          <div class="bm serif">FRANCISQUÍ</div>
+          <div class="bt">A Life In The Here</div>
+          <span class="btn">Shop</span>
+        </div>
+      </div>
+      <div class="wire">
+        <div class="bar"><span>Split Screen</span><span>02</span></div>
+        <div class="stage split">
+          <div class="half">
+            <div class="bm serif" style="text-align:left">FRANCISQUÍ</div>
+            <div class="bt" style="margin-top:14px;line-height:2.2">swim<br>resort<br>home</div>
+            <span class="btn">Enter →</span>
+          </div>
+          <div class="half img">Image</div>
+        </div>
+      </div>
+      <div class="wire">
+        <div class="bar"><span>F R A N C I S Q U Í</span><span>SS/26</span></div>
+        <div class="stage" style="padding:0">
+          <div class="imgfill">Wide Landscape Image</div>
+          <div style="width:100%;display:flex;justify-content:space-between;padding:10px 14px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#2E3B38">
+            <span>Swim · Resort · Home</span><span>SS / 2026</span></div>
+        </div>
+      </div>
+      <div class="wire">
+        <div class="bar"><span>Minimal Hold</span><span>04</span></div>
+        <div class="stage">
+          <div class="bm serif">FRANCISQUÍ</div>
+          <div class="bt" style="margin-top:30px;color:#9FB4AE">scroll to begin ↓</div>
+        </div>
+      </div>
+      <div class="wire" style="grid-column:1/-1">
+        <div class="bar"><span>Video + Lower Lockup</span><span>05</span></div>
+        <div class="stage" style="padding:0">
+          <div class="imgfill" style="min-height:160px">Looping Sea Video</div>
+          <div style="width:100%;display:flex;justify-content:space-between;align-items:flex-end;padding:14px">
+            <div><div class="bm serif" style="font-size:18px">FRANCISQUÍ</div><div class="bt">the here</div></div>
+            <span class="btn">Shop SS26</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 SOCIAL -->
+  <section id="social">
+    <p class="kicker">07 — Digital</p>
+    <h2><span class="num">10</span>Instagram Grid Layouts</h2>
+    <div class="grid g2">
+      <div class="igcard">
+        <div class="ig">
+          <span style="background:#9FB4AE"></span><span style="background:#F4F1EA"></span><span style="background:#9FB4AE"></span>
+          <span style="background:#F4F1EA"></span><span style="background:#9FB4AE"></span><span style="background:#F4F1EA"></span>
+          <span style="background:#9FB4AE"></span><span style="background:#F4F1EA"></span><span style="background:#9FB4AE"></span>
+        </div>
+        <div class="it">01 · Checkerboard</div><div class="id">Alternate image / flat Sea Glass tile.</div>
+      </div>
+      <div class="igcard">
+        <div class="ig">
+          <span style="background:#DCE3E0"></span><span style="background:#2E3B38"></span><span style="background:#DCE3E0"></span>
+          <span style="background:#DCE3E0"></span><span style="background:#2E3B38"></span><span style="background:#DCE3E0"></span>
+          <span style="background:#DCE3E0"></span><span style="background:#2E3B38"></span><span style="background:#DCE3E0"></span>
+        </div>
+        <div class="it">02 · Type Spine</div><div class="id">Center column reserved for tracked wordmark cards.</div>
+      </div>
+      <div class="igcard">
+        <div class="ig" style="gap:6px">
+          <span style="background:#9FB4AE;border:3px solid #F4F1EA"></span><span style="background:#9FB4AE;border:3px solid #F4F1EA"></span><span style="background:#9FB4AE;border:3px solid #F4F1EA"></span>
+          <span style="background:#9FB4AE;border:3px solid #F4F1EA"></span><span style="background:#9FB4AE;border:3px solid #F4F1EA"></span><span style="background:#9FB4AE;border:3px solid #F4F1EA"></span>
+          <span style="background:#9FB4AE;border:3px solid #F4F1EA"></span><span style="background:#9FB4AE;border:3px solid #F4F1EA"></span><span style="background:#9FB4AE;border:3px solid #F4F1EA"></span>
+        </div>
+        <div class="it">03 · Bordered Tiles</div><div class="id">Every post inset in a Bone frame, uniform.</div>
+      </div>
+      <div class="igcard">
+        <div class="ig" style="gap:0">
+          <span style="background:#7FB0B3"></span><span style="background:#5fa0a5"></span><span style="background:#7FB0B3"></span>
+          <span style="background:#9FB4AE"></span><span style="background:#9FB4AE"></span><span style="background:#9FB4AE"></span>
+          <span style="background:#F2D8B8"></span><span style="background:#eccfa9"></span><span style="background:#F2D8B8"></span>
+        </div>
+        <div class="it">04 · Triptych Rows</div><div class="id">Each row = one panoramic story split across 3.</div>
+      </div>
+      <div class="igcard">
+        <div class="ig" style="gap:0">
+          <span style="background:#EAF1F2"></span><span style="background:#EAF1F2"></span><span style="background:#EAF1F2"></span>
+          <span style="background:#7FB0B3"></span><span style="background:#7FB0B3"></span><span style="background:#7FB0B3"></span>
+          <span style="background:#0E4A57"></span><span style="background:#0E4A57"></span><span style="background:#0E4A57"></span>
+        </div>
+        <div class="it">05 · Tonal Drift</div><div class="id">Light top rows → deep bottom rows (Tide palette).</div>
+      </div>
+      <div class="igcard">
+        <div class="ig" style="gap:1px">
+          <span style="background:#3B6E78"></span><span style="background:#3B6E78"></span><span style="background:#3B6E78"></span>
+          <span style="background:#3B6E78"></span><span style="background:#3B6E78"></span><span style="background:#3B6E78"></span>
+          <span style="background:#3B6E78"></span><span style="background:#3B6E78"></span><span style="background:#3B6E78"></span>
+        </div>
+        <div class="it">06 · Full-Bleed Only</div><div class="id">No frames, edge-to-edge, water-heavy.</div>
+      </div>
+      <div class="igcard">
+        <div class="ig">
+          <span style="background:#9FB4AE"></span><span style="background:#9FB4AE"></span><span style="background:#9FB4AE"></span>
+          <span style="background:#F4F1EA;border:1px solid #ccc"></span><span style="background:#F4F1EA;border:1px solid #ccc"></span><span style="background:#F4F1EA;border:1px solid #ccc"></span>
+          <span style="background:#9FB4AE"></span><span style="background:#9FB4AE"></span><span style="background:#9FB4AE"></span>
+        </div>
+        <div class="it">07 · Quote Rows</div><div class="id">Rows 2 & 5 are text-only horizon-line cards.</div>
+      </div>
+      <div class="igcard">
+        <div class="ig">
+          <span style="background:#9FB4AE"></span><span style="background:#F0E6DC"></span><span style="background:#3B6E78"></span>
+          <span style="background:#9FB4AE"></span><span style="background:#F0E6DC"></span><span style="background:#3B6E78"></span>
+          <span style="background:#9FB4AE"></span><span style="background:#F0E6DC"></span><span style="background:#3B6E78"></span>
+        </div>
+        <div class="it">08 · Product / Hand / Sea</div><div class="id">Repeating 3-beat content rhythm per row.</div>
+      </div>
+      <div class="igcard">
+        <div class="ig">
+          <span style="background:#DCE3E0"></span><span style="background:#DCE3E0"></span><span style="background:#DCE3E0"></span>
+          <span style="background:#DCE3E0"></span><span style="background:#E59C6B"></span><span style="background:#DCE3E0"></span>
+          <span style="background:#DCE3E0"></span><span style="background:#DCE3E0"></span><span style="background:#DCE3E0"></span>
+        </div>
+        <div class="it">09 · Single Accent</div><div class="id">One Terracotta tile per 9; the rest neutral.</div>
+      </div>
+      <div class="igcard">
+        <div class="ig" style="gap:0">
+          <span style="background:linear-gradient(#7FB0B3 60%,#EAF1F2 60%)"></span><span style="background:linear-gradient(#7FB0B3 60%,#EAF1F2 60%)"></span><span style="background:linear-gradient(#7FB0B3 60%,#EAF1F2 60%)"></span>
+          <span style="background:linear-gradient(#7FB0B3 60%,#F2D8B8 60%)"></span><span style="background:linear-gradient(#7FB0B3 60%,#F2D8B8 60%)"></span><span style="background:linear-gradient(#7FB0B3 60%,#F2D8B8 60%)"></span>
+          <span style="background:#F2D8B8"></span><span style="background:#F2D8B8"></span><span style="background:#F2D8B8"></span>
+        </div>
+        <div class="it">10 · Horizon Align</div><div class="id">Every photo's horizon at one height — continuous sea across the grid.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 MOOD -->
+  <section id="mood">
+    <p class="kicker">08 — Reference</p>
+    <h2><span class="num">10</span>Moodboard Image Prompts</h2>
+    <ol class="mood">
+      <li>Overhead of bone-white linen swimwear folded on wet terrazzo, soft noon shadow.</li>
+      <li>Single salt-crusted rope draped over pale teak, macro, film grain.</li>
+      <li>Caribbean horizon, no land, thin line where sea meets haze, 35mm.</li>
+      <li>Sun-bleached cabana curtain mid-breeze against #2C7A87 sky.</li>
+      <li>Hand holding a folded garment tag, water droplets, shallow depth of field.</li>
+      <li>Empty pale-tide swimming pool corner, geometric shadow, midday stillness.</li>
+      <li>Terracotta clay vessel beside a wet swimsuit on sand, warm dusk light.</li>
+      <li>Close crop of woven oyster dust-bag texture, raking side light.</li>
+      <li>Diver's legs entering glass-clear shallow water, ripple distortion.</li>
+      <li>Flat-lay: shell, salt, linen swatch, monogram tag on bone paper, top-down.</li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fm serif">FRANCISQUÍ</div>
+    <div class="ft">Swim · Resort · Home — Visual Brand Deck</div>
+  </div>
+</footer>
+
+</body>
+</html>
